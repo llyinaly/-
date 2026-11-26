@@ -1,0 +1,35 @@
+演示数据写入完成：6 个用户，26 条知识条目
+test_archive_requires_published (test_system.CampusQATest.test_archive_requires_published) ... ok
+test_ask_hit_returns_answer_with_source (test_system.CampusQATest.test_ask_hit_returns_answer_with_source) ... ok
+test_ask_miss_suggests_ticket (test_system.CampusQATest.test_ask_miss_suggests_ticket) ... ok
+test_ask_too_short_rejected (test_system.CampusQATest.test_ask_too_short_rejected) ... ok
+test_concurrent_answer_only_one_succeeds (test_system.CampusQATest.test_concurrent_answer_only_one_succeeds) ... ok
+test_cross_review_required (test_system.CampusQATest.test_cross_review_required) ... ok
+test_feedback_only_on_own_log (test_system.CampusQATest.test_feedback_only_on_own_log) ... ok
+test_kb_publish_controls_retrieval (test_system.CampusQATest.test_kb_publish_controls_retrieval) ... ok
+test_login_failure_and_anonymous (test_system.CampusQATest.test_login_failure_and_anonymous) ... ok
+test_me_returns_role (test_system.CampusQATest.test_me_returns_role) ... ok
+test_public_endpoints (test_system.CampusQATest.test_public_endpoints) ... ok
+test_review_reject_needs_reason_and_returns_draft (test_system.CampusQATest.test_review_reject_needs_reason_and_returns_draft) ... ok
+test_safety_question_never_answered_by_kb (test_system.CampusQATest.test_safety_question_never_answered_by_kb) ... ok
+test_stats_permission (test_system.CampusQATest.test_stats_permission) ... ok
+test_student_cannot_answer_or_accept (test_system.CampusQATest.test_student_cannot_answer_or_accept) ... ok
+test_student_cannot_write_kb_and_sees_only_published (test_system.CampusQATest.test_student_cannot_write_kb_and_sees_only_published) ... ok
+test_ticket_cancel_rules (test_system.CampusQATest.test_ticket_cancel_rules) ... ok
+test_ticket_full_chain_and_rating (test_system.CampusQATest.test_ticket_full_chain_and_rating) ... C:\Users\86177\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\json\encoder.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001EFAB04FE20>
+  def __init__(self, *, skipkeys=False, ensure_ascii=True,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\86177\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\json\encoder.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001EFAB04FC40>
+  def __init__(self, *, skipkeys=False, ensure_ascii=True,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\86177\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\json\encoder.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001EFAB04E200>
+  def __init__(self, *, skipkeys=False, ensure_ascii=True,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_ticket_permissions (test_system.CampusQATest.test_ticket_permissions) ... ok
+test_ticket_to_kb_creates_draft (test_system.CampusQATest.test_ticket_to_kb_creates_draft) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 11.920s
+
+OK

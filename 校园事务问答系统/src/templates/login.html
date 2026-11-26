@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · 校园事务问答系统</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page">
+  <div class="login-shell">
+    <section class="login-left">
+      <div class="brand-row">
+        <div class="logo">校</div>
+        <div>
+          <b>校园事务问答系统</b>
+          <span>软件工程贯穿式课程项目</span>
+        </div>
+      </div>
+      <h1>问一句，<br>拿到可执行的办事口径</h1>
+      <p class="lead">覆盖学籍、教务、考试、奖助、宿舍、校园卡、请假、就业、毕业等 12 类事务。答复标注责任部门与更新时间，不确定就转人工。</p>
+      <div class="feat">
+        <div class="feat-item">
+          <div class="ic">◎</div>
+          <div><b>只答已审核口径</b><span>草稿与待审核条目对外不可见，避免过期或错误口径</span></div>
+        </div>
+        <div class="feat-item">
+          <div class="ic">▤</div>
+          <div><b>工单闭环可追溯</b><span>提交、受理、答复、追问、关闭全流程留痕并支持评分</span></div>
+        </div>
+        <div class="feat-item">
+          <div class="ic">⚑</div>
+          <div><b>高风险问题不猜答案</b><span>心理危机、人身安全、急救、纠纷类直接给求助渠道</span></div>
+        </div>
+      </div>
+      <div class="foot">数据为教学模拟 · 不代替学校正式通知</div>
+    </section>
+
+    <section class="login-right">
+      <h2>登录</h2>
+      <p class="sub">使用学号或教工号登录，按角色展示对应功能</p>
+      <form id="loginForm" autocomplete="off">
+        <label>账号
+          <input type="text" id="username" placeholder="学号 / 教工号" required>
+        </label>
+        <label>密码
+          <input type="password" id="password" placeholder="演示密码 123456" required>
+        </label>
+        <button type="submit" class="primary-btn">登 录</button>
+        <p class="form-error" id="loginError"></p>
+      </form>
+
+      <div class="quick">
+        <span class="label">一键填入演示账号</span>
+        <div class="quick-grid">
+          <button class="quick-btn" type="button" data-u="20230001"><b>20230001</b><span>学生 · 张小满</span></button>
+          <button class="quick-btn" type="button" data-u="jwc01"><b>jwc01</b><span>事务管理员 · 王老师</span></button>
+          <button class="quick-btn" type="button" data-u="review01"><b>review01</b><span>业务审核员 · 李老师</span></button>
+          <button class="quick-btn" type="button" data-u="review02"><b>review02</b><span>业务审核员 · 赵老师</span></button>
+        </div>
+        <p class="note">统一密码 <b>123456</b>。学生只看本人工单；审核员不能审核自己提交的条目；赵老师用于交叉审核演示。</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const mask = document.getElementById('loginError');
+    document.querySelectorAll('.quick-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('username').value = btn.dataset.u;
+        document.getElementById('password').value = '123456';
+        mask.textContent = '';
+      });
+    });
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      mask.textContent = '';
+      const res = await fetch('/api/login', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          username: document.getElementById('username').value.trim(),
+          password: document.getElementById('password').value,
+        }),
+      });
+      const data = await res.json();
+      if (data.ok) { location.href = '/'; }
+      else { mask.textContent = data.message || '登录失败'; }
+    });
+  </script>
+</body>
+</html>

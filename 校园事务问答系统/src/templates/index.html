@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校园事务问答系统</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">校</div>
+    <div class="brand-text">
+      <h1>校园事务问答系统</h1>
+      <p>知识问答 · 人工工单 · 口径治理</p>
+    </div>
+  </div>
+  <div class="topbar-right" id="userbox"></div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <nav id="nav"></nav>
+    <div class="side-card">
+      <b>教学演示环境</b>
+      <p>账号、部门与答复内容均为课程模拟整理，不代表学校正式口径。</p>
+      <span>v1.0 · 2026-11</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- 智能问答 -->
+    <section class="pane" id="pane-ask">
+      <div class="hero">
+        <span class="eyebrow">智能问答</span>
+        <h2>校园事务，问一句就有口径</h2>
+        <p class="sub" id="askSub">答案来自经审核发布的办事口径；命中不了会引导转人工工单。</p>
+
+        <div class="askbox">
+          <textarea id="questionInput" rows="2" maxlength="500"
+                    placeholder="例如：转专业什么时候能申请？校园卡丢了怎么补？成绩不对怎么复核？"></textarea>
+          <div class="askbox-foot">
+            <span class="kbd-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 发送 · 最多 500 字</span>
+            <span class="kbd-hint" id="charCount">0 / 500</span>
+            <button class="primary-btn" id="askBtn">提问</button>
+          </div>
+        </div>
+
+        <div class="cat-row" id="catRow"></div>
+        <div class="hot" id="hotList"></div>
+      </div>
+      <div id="answerArea"></div>
+    </section>
+
+    <!-- 工单 -->
+    <section class="pane" id="pane-tickets" hidden>
+      <div class="pane-head">
+        <div>
+          <span class="eyebrow">工单</span>
+          <h2 id="ticketTitle">我的工单</h2>
+          <p class="sub" id="ticketSub">从提交到答复、确认，每一步都可追溯</p>
+        </div>
+        <div class="segmented" id="ticketFilters"></div>
+      </div>
+      <div id="ticketBanner"></div>
+      <div id="ticketList" class="list"></div>
+    </section>
+
+    <!-- 知识库 -->
+    <section class="pane" id="pane-kb" hidden>
+      <div class="pane-head">
+        <div>
+          <span class="eyebrow">知识库</span>
+          <h2>条目维护</h2>
+          <p class="sub" id="kbSub">草稿经业务审核后才会对外生效，发布即参与检索</p>
+        </div>
+        <div class="head-actions">
+          <div class="search-wrap"><input type="search" id="kbSearch" placeholder="搜索标题、关键词、解答"></div>
+          <button class="primary-btn" id="kbNewBtn">＋ 新建条目</button>
+        </div>
+      </div>
+      <div class="segmented" id="kbFilters" style="margin-bottom:14px"></div>
+      <div id="kbList" class="list"></div>
+    </section>
+
+    <!-- 待审核 -->
+    <section class="pane" id="pane-review" hidden>
+      <div class="pane-head">
+        <div>
+          <span class="eyebrow">审核</span>
+          <h2>待审核知识条目</h2>
+          <p class="sub">审核通过才会上线；不能审核自己提交的条目</p>
+        </div>
+      </div>
+      <div id="reviewList" class="list"></div>
+    </section>
+
+    <!-- 统计 -->
+    <section class="pane" id="pane-stats" hidden>
+      <div class="pane-head">
+        <div>
+          <span class="eyebrow">运行数据</span>
+          <h2>问答与工单概览</h2>
+          <p class="sub">命中率、处理时效、知识库状态与未命中线索</p>
+        </div>
+      </div>
+      <div id="statsArea"></div>
+    </section>
+
+    <!-- 说明 -->
+    <section class="pane" id="pane-help" hidden>
+      <div class="pane-head">
+        <div>
+          <span class="eyebrow">说明</span>
+          <h2>能力边界与口径来源</h2>
+          <p class="sub">知道系统能做什么、不能做什么，比答案本身更重要</p>
+        </div>
+      </div>
+      <div class="doc-grid">
+        <div class="doc-card">
+          <h3>◍ 能做什么</h3>
+          <p>把分散在通知、办事指南里的口径整理成知识条目，学生用自然语言提问即可得到带责任部门与更新时间的答复；命中不了或问题复杂时转成工单，由事务老师人工答复，学生确认后可评价。</p>
+        </div>
+        <div class="doc-card">
+          <h3>⊘ 不能做什么</h3>
+          <p>不查询个人成绩、学籍、缴费等隐私数据，不替代责任部门的正式答复，也不做法律、医疗判断。涉及心理危机、人身安全、急救、诈骗等问题，直接给出求助渠道并要求转人工。</p>
+        </div>
+        <div class="doc-card">
+          <h3>◎ 答案怎么来</h3>
+          <p>每条答案都由事务管理员撰写、业务审核员交叉审核后发布，页面显示生效版本与更新时间；政策变动时旧条目下线、新条目重新走审核，避免学生按过期口径办事。</p>
+        </div>
+        <div class="doc-card">
+          <h3>⌘ 操作提示</h3>
+          <p>提问框支持 <b>Ctrl + Enter</b> 快捷发送；没帮助的答复可以直接"没解决，转人工"；工单详情里能查看谁在什么时候做了什么，答复由事务老师撰写。</p>
+        </div>
+      </div>
+      <div class="doc-note">
+        <b>教学模拟声明</b><br>
+        本系统为《软件工程》课程项目，账号、部门、答复内容均为教学模拟整理，不代表学校正式口径。检索阈值、满意度口径等参数标注为候选值，见《架构确认与决策记录》。
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-mask" id="modalMask" hidden><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
